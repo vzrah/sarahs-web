@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recovery Reset | Mia's Netball Nutrition</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7f8f6;
+        color: #252a27;
+        line-height: 1.6;
+      }
+
+      /* NAVBAR */
+
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid #e3e6e2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 7%;
+      }
+
+      .logo {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+
+      .logo span {
+        color: #71856f;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        gap: 25px;
+      }
+
+      nav a {
+        color: #555d58;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      nav a:hover {
+        color: #71856f;
+      }
+
+      /* HERO */
+
+      .hero {
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        padding: 80px 7%;
+        background:
+          radial-gradient(circle at 80% 20%, #dfe8dc 0%, transparent 35%),
+          #f7f8f6;
+      }
+
+      .hero-content {
+        max-width: 850px;
+      }
+
+      .tag {
+        display: inline-block;
+        background: #e4ebe1;
+        color: #526650;
+        padding: 7px 14px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      .hero h1 {
+        font-size: clamp(48px, 8vw, 90px);
+        line-height: 0.95;
+        letter-spacing: -4px;
+        margin-bottom: 25px;
+      }
+
+      .hero h1 span {
+        color: #71856f;
+      }
+
+      .hero p {
+        max-width: 650px;
+        font-size: 19px;
+        color: #606863;
+        margin-bottom: 35px;
+      }
+
+      .button {
+        display: inline-block;
+        padding: 14px 23px;
+        border-radius: 10px;
+        background: #303832;
+        color: white;
+        text-decoration: none;
+        font-weight: 700;
+        transition: 0.2s;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        background: #71856f;
+      }
+
+      /* GENERAL */
+
+      section {
+        padding: 90px 7%;
+      }
+
+      .section-title {
+        max-width: 700px;
+        margin-bottom: 45px;
+      }
+
+      .eyebrow {
+        color: #71856f;
+        text-transform: uppercase;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+      }
+
+      h2 {
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 1.05;
+        letter-spacing: -2px;
+        margin-bottom: 15px;
+      }
+
+      .section-title p {
+        color: #68706b;
+      }
+
+      /* MIA */
+
+      .problem-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .problem-card {
+        background: white;
+        padding: 30px;
+        border: 1px solid #e2e5e1;
+        border-radius: 18px;
+      }
+
+      .problem-card .icon {
+        font-size: 30px;
+        margin-bottom: 15px;
+      }
+
+      .problem-card h3 {
+        margin-bottom: 10px;
+      }
+
+      .problem-card p {
+        color: #68706b;
+      }
+
+      /* STRATEGY */
+
+      .strategy {
+        background: #303832;
+        color: white;
+      }
+
+      .strategy .eyebrow {
+        color: #b8cbb4;
+      }
+
+      .strategy h2 {
+        max-width: 800px;
+      }
+
+      .strategy-intro {
+        font-size: 20px;
+        color: #d2d8d3;
+        max-width: 700px;
+        margin-bottom: 40px;
+      }
+
+      .strategy-box {
+        background: #3d473f;
+        border: 1px solid #566157;
+        border-radius: 22px;
+        padding: 35px;
+        max-width: 850px;
+      }
+
+      .strategy-box h3 {
+        font-size: 27px;
+        margin-bottom: 12px;
+      }
+
+      .strategy-box strong {
+        color: #c6d8c2;
+      }
+
+      /* FACE OFF */
+
+      .comparison {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid #e1e4e0;
+      }
+
+      th {
+        background: #e9eee7;
+        text-align: left;
+        padding: 18px;
+      }
+
+      td {
+        padding: 18px;
+        border-top: 1px solid #e5e7e4;
+      }
+
+      .winner {
+        font-weight: 800;
+        color: #62775f;
+      }
+
+      .call {
+        margin-top: 30px;
+        padding: 30px;
+        background: #e8eee6;
+        border-radius: 18px;
+      }
+
+      .call h3 {
+        margin-bottom: 10px;
+        font-size: 25px;
+      }
+
+      /* RESET */
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .step {
+        background: white;
+        border: 1px solid #e1e5e0;
+        border-radius: 18px;
+        padding: 30px;
+        position: relative;
+      }
+
+      .number {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: #e4ebe1;
+        color: #526650;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        margin-bottom: 20px;
+      }
+
+      .step h3 {
+        margin-bottom: 8px;
+      }
+
+      .step p {
+        color: #68706b;
+      }
+
+      /* CHECKLIST */
+
+      .checklist-section {
+        background: #eef2ec;
+      }
+
+      .checklist {
+        max-width: 700px;
+      }
+
+      .check-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        background: white;
+        padding: 17px 20px;
+        margin-bottom: 10px;
+        border-radius: 12px;
+        cursor: pointer;
+        border: 1px solid #e2e6e1;
+        transition: 0.2s;
+      }
+
+      .check-item:hover {
+        border-color: #a9b9a5;
+      }
+
+      .check-item input {
+        width: 19px;
+        height: 19px;
+        accent-color: #71856f;
+      }
+
+      .check-item.checked {
+        text-decoration: line-through;
+        color: #8b938d;
+      }
+
+      #progress {
+        margin-top: 20px;
+        color: #61705f;
+        font-weight: 700;
+      }
+
+      /* MYTH */
+
+      .myth {
+        background: white;
+        border: 1px solid #e1e4e0;
+        border-radius: 20px;
+        padding: 35px;
+        max-width: 800px;
+      }
+
+      .myth-question {
+        font-size: 25px;
+        font-weight: 800;
+        margin-bottom: 20px;
+      }
+
+      .myth-answer {
+        display: none;
+        color: #5e6761;
+        margin-top: 20px;
+      }
+
+      .myth button {
+        border: none;
+        background: #303832;
+        color: white;
+        padding: 12px 18px;
+        border-radius: 9px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .myth button:hover {
+        background: #71856f;
+      }
+
+      /* RESOURCE */
+
+      .resource {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+      }
+
+      .resource-card {
+        background: #303832;
+        color: white;
+        padding: 35px;
+        border-radius: 20px;
+      }
+
+      .resource-card h3 {
+        margin-bottom: 12px;
+      }
+
+      .resource-card p {
+        color: #d0d6d1;
+      }
+
+      .resource-card a {
+        display: inline-block;
+        margin-top: 20px;
+        color: #c5d7c1;
+        font-weight: 700;
+      }
+
+      /* FOOTER */
+
+      footer {
+        padding: 35px 7%;
+        background: #252b26;
+        color: #aeb5af;
+        text-align: center;
+        font-size: 13px;
+      }
+
+      /* MOBILE */
+
+      @media (max-width: 750px) {
+        nav ul {
+          gap: 12px;
+        }
+
+        nav a {
+          font-size: 12px;
+        }
+
+        .hero {
+          min-height: 80vh;
+        }
+
+        .hero h1 {
+          letter-spacing: -2px;
+        }
+
+        .problem-grid,
+        .steps,
+        .resource {
+          grid-template-columns: 1fr;
+        }
+
+        section {
+          padding: 65px 6%;
+        }
+
+        table {
+          min-width: 700px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVIGATION -->
+
+    <nav>
+      <div class="logo">RECOVERY<span>RESET</span></div>
+
+      <ul>
+        <li><a href="#challenge">Challenge</a></li>
+        <li><a href="#nutrition">Nutrition</a></li>
+        <li><a href="#strategy">Strategy</a></li>
+        <li><a href="#checklist">Checklist</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+
+    <header class="hero">
+      <div class="hero-content">
+        <div class="tag">🏐 MADE FOR MIA</div>
+
+        <h1>
+          Train hard.<br />
+          Recover <span>smart.</span>
+        </h1>
+
+        <p>
+          A simple recovery system designed for busy young athletes who have
+          school, training and competitions to balance.
+        </p>
+
+        <a href="#strategy" class="button"> Start your reset → </a>
+      </div>
+    </header>
+
+    <!-- CHALLENGE -->
+
+    <section id="challenge">
+      <div class="section-title">
+        <div class="eyebrow">01 — Understand the challenge</div>
+
+        <h2>Mia has a lot on her plate.</h2>
+
+        <p>
+          Four training sessions, weekend competitions, school and homework make
+          it difficult for Mia to consistently make nutritious choices.
+        </p>
+      </div>
+
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="icon">🏐</div>
+
+          <h3>Busy schedule</h3>
+
+          <p>
+            Mia trains four evenings each week and competes on weekends while
+            managing school and homework. This contributes to exhaustion and
+            difficulty recovering after games.
+          </p>
+        </div>
+
+        <div class="problem-card">
+          <div class="icon">📱</div>
+
+          <h3>Social media influence</h3>
+
+          <p>
+            Mia regularly sees athletes and fitness influencers promoting
+            supplements online. This can make supplements seem necessary even
+            when they may not be needed.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRATEGY -->
+
+    <section id="strategy" class="strategy">
+      <div class="eyebrow">02 — One high-impact strategy</div>
+
+      <h2>Make the healthy choice before you're tired.</h2>
+
+      <p class="strategy-intro">
+        Mia's biggest problem is not knowing what a healthy choice is. It's
+        having the time and energy to make that choice after training.
+      </p>
+
+      <div class="strategy-box">
+        <h3>PACK IT BEFORE YOU TRAIN</h3>
+
+        <p>
+          Before leaving for training, prepare your recovery snack and place it
+          in an insulated lunch bag with an ice pack.
+        </p>
+
+        <br />
+
+        <p>
+          <strong>Your recovery pair:</strong>
+          Greek yoghurt + fruit + water
+        </p>
+
+        <br />
+
+        <p>
+          When training finishes, the nutritious option is already waiting for
+          you. No rushed takeaway decision. No need to automatically reach for a
+          protein product.
+        </p>
+      </div>
+    </section>
+
+    <!-- NUTRITION -->
+
+    <section id="nutrition">
+      <div class="section-title">
+        <div class="eyebrow">03 — Nutrition face-off</div>
+
+        <h2>Protein bar vs whole-food snack</h2>
+
+        <p>Which option better fits Mia's needs?</p>
+      </div>
+
+      <div class="comparison">
+        <table>
+          <thead>
+            <tr>
+              <th>Nutrient</th>
+              <th>Go Natural Protein Bar</th>
+              <th>Chobani Plain Greek Yogurt</th>
+              <th>What it tells Mia</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Energy</td>
+              <td>956 kJ<br /><strong>11.0% DI</strong></td>
+              <td>414 kJ<br /><strong>4.8% DI</strong></td>
+              <td>
+                Yoghurt provides protein with a smaller energy contribution.
+              </td>
+            </tr>
+
+            <tr>
+              <td>Protein</td>
+              <td>13.2 g<br /><strong>37.7% RDI</strong></td>
+              <td class="winner">16.5 g<br /><strong>47.1% RDI</strong></td>
+              <td>Yoghurt provides more protein per serve.</td>
+            </tr>
+
+            <tr>
+              <td>Total fat</td>
+              <td>12.3 g</td>
+              <td>0.3 g</td>
+              <td>Yoghurt contains substantially less total fat.</td>
+            </tr>
+
+            <tr>
+              <td>Sugars</td>
+              <td>9.0 g</td>
+              <td>5.6 g</td>
+              <td>Yoghurt contains less sugar per serve.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="call">
+        <h3>The call: Greek yoghurt</h3>
+
+        <p>
+          The Greek yoghurt provides <strong>16.5 g of protein</strong>,
+          compared with 13.2 g from the protein bar. That means it contributes
+          <strong>47.1% of Mia's 35 g protein RDI</strong>, compared with 37.7%
+          from the bar.
+        </p>
+
+        <br />
+
+        <p>
+          It also provides 414 kJ, 0.3 g of total fat and 5.6 g of sugar per
+          serve. Adding fruit such as a banana creates a simple snack that fits
+          Mia's busy routine.
+        </p>
+      </div>
+    </section>
+
+    <!-- THREE STEPS -->
+
+    <section>
+      <div class="section-title">
+        <div class="eyebrow">04 — The recovery reset</div>
+
+        <h2>Three steps. No overthinking.</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="number">1</div>
+
+          <h3>Pack</h3>
+
+          <p>
+            Before school or training, pack your Greek yoghurt, fruit and water.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="number">2</div>
+
+          <h3>Train</h3>
+
+          <p>
+            Focus on your training without worrying about what you will eat
+            afterwards.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="number">3</div>
+
+          <h3>Recover</h3>
+
+          <p>
+            After training, have your prepared snack instead of automatically
+            choosing takeaway or a protein bar.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKLIST -->
+
+    <section id="checklist" class="checklist-section">
+      <div class="section-title">
+        <div class="eyebrow">05 — Game-day checklist</div>
+
+        <h2>Ready before you play.</h2>
+
+        <p>Tick each box as you prepare for training.</p>
+      </div>
+
+      <div class="checklist">
+        <label class="check-item">
+          <input type="checkbox" />
+          Greek yoghurt packed
+        </label>
+
+        <label class="check-item">
+          <input type="checkbox" />
+          Fruit packed
+        </label>
+
+        <label class="check-item">
+          <input type="checkbox" />
+          Water bottle packed
+        </label>
+
+        <label class="check-item">
+          <input type="checkbox" />
+          Training gear ready
+        </label>
+
+        <label class="check-item">
+          <input type="checkbox" />
+          Recovery snack ready BEFORE training
+        </label>
+
+        <label class="check-item">
+          <input type="checkbox" />
+          I won't rely on social-media nutrition advice alone
+        </label>
+
+        <div id="progress">0 / 6 complete</div>
+      </div>
+    </section>
+
+    <!-- SOCIAL MEDIA -->
+
+    <section>
+      <div class="section-title">
+        <div class="eyebrow">06 — Think before you follow</div>
+
+        <h2>Not everything online is advice.</h2>
+      </div>
+
+      <div class="myth">
+        <div class="myth-question">
+          "An athlete promotes it, so I must need it."
+        </div>
+
+        <button onclick="showAnswer()">Reveal the answer</button>
+
+        <p id="mythAnswer" class="myth-answer">
+          Not necessarily. Seeing athletes and fitness influencers promoting
+          supplements does not mean every young athlete needs them. Mia should
+          consider her individual needs and use reliable health information
+          rather than making a decision based only on social-media trends.
+        </p>
+      </div>
+    </section>
+
+    <!-- RELIABLE RESOURCES -->
+
+    <section>
+      <div class="section-title">
+        <div class="eyebrow">07 — Reliable health information</div>
+
+        <h2>Check the source.</h2>
+      </div>
+
+      <div class="resource">
+        <div class="resource-card">
+          <h3>Healthdirect Australia</h3>
+
+          <p>
+            A reliable Australian health information service. Healthdirect
+            provides information about healthy eating and health choices for
+            young people.
+          </p>
+
+          <a
+            href="https://www.healthdirect.gov.au/healthy-eating-for-children"
+            target="_blank"
+          >
+            Visit Healthdirect →
+          </a>
+        </div>
+
+        <div class="resource-card">
+          <h3>Need personalised advice?</h3>
+
+          <p>
+            For individual nutrition questions, Mia can speak with a GP or
+            qualified dietitian rather than relying on social-media influencers.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL MESSAGE -->
+
+    <section>
+      <div class="section-title">
+        <div class="eyebrow">The reset</div>
+
+        <h2>
+          Small preparation.<br />
+          Better choices.
+        </h2>
+
+        <p>
+          You don't need to make your routine complicated. Make the nutritious
+          choice the easiest choice.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <p>RECOVERY RESET — Health Literacy Innovation Challenge</p>
+
+      <p>Designed for Mia, a busy young netball athlete.</p>
+    </footer>
+
+    <script>
+      // CHECKLIST
+
+      let checkboxes = document.querySelectorAll('.check-item input');
+      let progress = document.querySelector('#progress');
+
+      for (let i = 0; i < checkboxes.length; i++) {
+        checkboxes[i].onclick = function () {
+          let item = this.parentElement;
+
+          if (this.checked) {
+            item.classList.add('checked');
+          } else {
+            item.classList.remove('checked');
+          }
+
+          updateProgress();
+        };
+      }
+
+      function updateProgress() {
+        let completed = 0;
+
+        for (let i = 0; i < checkboxes.length; i++) {
+          if (checkboxes[i].checked) {
+            completed++;
+          }
+        }
+
+        progress.innerHTML =
+          completed + ' / ' + checkboxes.length + ' complete';
+      }
+
+      // MYTH BUTTON
+
+      function showAnswer() {
+        let answer = document.querySelector('#mythAnswer');
+
+        if (answer.style.display === 'block') {
+          answer.style.display = 'none';
+        } else {
+          answer.style.display = 'block';
+        }
+      }
+    </script>
+  </body>
+</html>
