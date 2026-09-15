@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>HTML Template</title>
+  </head>
+  <body>
+    <button onclick="sumAllNums()">Sum all numbers</button>
+    <div class="resultDiv">Result</div>
+
+    <script>
+      // create base array
+      let array = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+      function sumAllNums() {
+        //create a memory to store cumulative total
+        let total = 0;
+        // loop through each number to add it to the total with forEach
+        array.forEach(function (currentItem) {
+          total = total + currentItem;
+          // bring total to resultDiv
+          document.querySelector('.resultDiv').innerHTML = `The sum is ${total}`;
+        });
+      }
+    </script>
+  </body>
+</html>

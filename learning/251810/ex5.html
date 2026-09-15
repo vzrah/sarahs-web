@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>HTML Template</title>
+  </head>
+  <body>
+    <input class="input" type="number" />
+    <button class="button" onclick="filterArray()">Filter</button>
+    <div class="result"></div>
+
+    <script>
+      const array = ['cat', 'dog', 'elephant', 'bird', 'fish'];
+
+      const button = document.querySelector('.button');
+      const resultDiv = document.querySelector('.result');
+
+      function filterArray() {
+        let inputValue = document.querySelector('.input').value;
+
+        const newArray = array.filter((currentItem) => {
+          if (currentItem.length >= inputValue) {
+            return true;
+          } else {
+            return false;
+          }
+        });
+      }
+//vzrah.github.io
+    </script>
+  </body>
+</html>

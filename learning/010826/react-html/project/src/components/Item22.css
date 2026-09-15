@@ -1,0 +1,71 @@
+.options {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 75px;
+  margin-bottom: 50px;
+}
+
+button {
+  background-color: white;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 8px;
+}
+
+.changeColour {
+  color: cornflowerblue;
+  border: cornflowerblue solid 1px;
+}
+
+.changeColour:hover {
+  color: white;
+  border: cornflowerblue solid 1px;
+  background-color: cornflowerblue;
+}
+
+.changeSize {
+  color: #d9792f;
+  border: #d9792f solid 1px;
+}
+
+.changeSize:hover {
+  color: white;
+  border: #d9792f;
+  background-color: #d9792f;
+}
+
+.visibility {
+  color: crimson;
+  border: crimson solid 1px;
+}
+
+.visibility:hover {
+  color: white;
+  border: crimson;
+  background-color: crimson;
+}
+
+.box {
+  margin: 20px auto;
+  width: 200px;
+  height: 200px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ccc;
+}
+
+.red {
+  background-color: crimson;
+}
+
+.larger {
+  width: 400px;
+  height: 400px;
+}
+
+.invisible {
+  display: none;
+}

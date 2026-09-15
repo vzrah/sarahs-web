@@ -166,26 +166,39 @@
 
     // console.log(capitalNames);
 
-    //  function showPassedOnly() {
-    //     const tableContainer = document.querySelector('#output');
-    //     const passedStudents = getGradedStudents().filter(
-    //       (student) => student.passed,
-    //     );
-    //     let tableContents = '';
+    function showPassedOnly() {
+      const tableContainer = document.querySelector('#output');
+      const passedStudents = getGradedStudents().filter(
+        (student) => student.passed,
+      );
+      let tableContents = '';
 
-    //     if (passedStudents.length === 0) {
-    //       tableContainer.innerHTML =
-    //         '<p class="text-muted">No students passed the selected score.</p>';
-    //       return;
-    //     }
+      if (passedStudents.length === 0) {
+        tableContainer.innerHTML =
+          '<p class="text-muted">No students passed the selected score.</p>';
+        return;
+      }
+    }
+
+    //   function changeText() {
+    //     document.querySelector('#text').innerHTML = 'Button clicked!';
     //   }
 
-  //   function changeText() {
-  //     document.querySelector('#text').innerHTML = 'Button clicked!';
-  //   }
+    //
 
-    
-  // </script>
+    let colours = ['red', 'blue', 'green'];
+
+    for (let i = 0; i < colours.length; i++) {
+      console.log(colours[i]);
+    }
 
 
+    function greet(name) {
+      return 'Hello ' + name;
+    }
+
+    let result = greet('Sam');
+
+    console.log(result)
+  </script>
 </body>
